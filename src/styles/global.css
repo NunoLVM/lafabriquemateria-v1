@@ -1,0 +1,14 @@
+@import "./theme/tokens.css";
+@import "./theme/fonts.css";
+@import "./layout/base.css";
+@import "./layout/accessibility.css";
+@import "./pages/home.css";
+@import "./pages/home-hero.css";
+@import "./layout/header.css";
+@import "./layout/footer.css";
+
+
+/* Reset visual mínimo */
+* {
+  box-sizing: border-box;
+}

@@ -1,0 +1,48 @@
+---
+import "../styles/pages/home-a-propos.css";
+import ScrollCue from "./ScrollCue.astro";
+---
+
+<section id="a-propos" class="section section--apropos">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Fabrique Materia est née d’un constat simple : la matière mérite une seconde vie, et les idées, un terrain
+          pour s’incarner. Nous sommes un atelier de transformation, un laboratoire de formes et de sens. Ici, les
+          rebuts deviennent ressources, les gestes artisanaux rencontrent l’innovation, et chaque projet est une
+          exploration entre matière, méthode et engagement. Notre équipe réunit des profils hybrides — designers,
+          artisans, chercheurs — unis par une même envie : faire autrement, faire mieux, faire sens.
+        </p>
+      </div>
+
+      <figure class="about-media">
+        <img src="/images/IMG_1541.jpg" alt="Vue de l’atelier" loading="lazy" />
+      </figure>
+    </div>
+
+    <section class="team" aria-labelledby="equipe-title">
+      <h3 id="equipe-title">Notre Équipe</h3>
+      <ul class="team-list">
+        <li>
+          <figure class="team-card">
+            <img src="/images/team/test3.jpg" alt="Paola Lozano" />
+            <figcaption>
+              <strong class="name">Paola Lozano</strong>
+              <span class="role">Co-fondatrice</span>
+            </figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="team-card">
+            <img src="/images/team/test.png" alt="Portrait de Thomas Cabaret" />
+            <figcaption>
+              <strong class="name">Thomas Cabaret</strong>
+              <span class="role">Co-fondateur</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+  </div>
+</section>

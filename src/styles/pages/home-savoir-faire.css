@@ -1,0 +1,186 @@
+.sf {
+  display: grid;
+  align-items: center;
+  background: var(--color-aqua);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-inline: max(0px, calc((100vw - var(--container-max)) / 2));
+  min-height: 100vh;
+  
+}
+
+/* --- Lede (título numa linha, justificado e colado ao texto) --- */
+.sf-text{
+  display:flex;
+  flex-direction:column;
+  gap:0;                 /* aproxima título do parágrafo */
+  max-width:60ch;
+  margin:0;                   /* garante que não há margem extra do wrapper */
+}
+.sf-lede{
+  display:block;
+  font-family: var(--font-special);
+  font-weight:700;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height:0.8;
+  letter-spacing:.01em;
+  margin:0;                   /* sem espaço acima/abaixo */
+  text-align:justify;
+  text-align-last:justify;
+}
+.sf-lede::after{
+  content:"";
+  display:inline-block;
+  width:100%;                 /* truque p/ justificar linha única */
+   height:0;
+  font-size:0;
+  line-height:0;
+}
+
+/* --- Parágrafo grande e justificado --- */
+.sf-intro{
+  margin-top: -0.55em;                   /* remove margem padrão do <p> */
+  font-family: var(--font-primary);
+  font-size: clamp(1.35rem, 2.8vw, 1.6rem);
+  line-height:2.1;
+  text-align:justify;
+  text-justify: inter-word;
+  hyphens:auto;
+  max-width:72ch;
+  opacity:.98;
+}
+
+/* --- Grid 2 colunas com alturas iguais --- */
+.sf-inner{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items:end;
+}
+
+/* --- Coluna da imagem (alinhada em cima e em baixo com o texto) --- */
+.sf-media{
+  align-self:end;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.sf-media{ align-self:end; display:flex; }
+.sf-card{ flex:1; border:0; border-radius:12px; overflow:hidden; background:#fff; box-shadow:none; position:relative; aspect-ratio:4 / 3; }
+
+.sf-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Responsivo */
+@media (min-height:900px){
+  .sf-media{ min-height:420px; }
+}
+@media (max-width:900px){
+  .sf-inner{ grid-template-columns:1fr; }
+  .sf-text{ max-width:70ch; }
+  .sf-media{ min-height:260px; justify-content:center; }
+}
+
+
+/* --- Hover Reveal Card --- */
+.sf-hover-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem);
+  background: transparent; /* herda fundo da página */
+  outline: none;
+  min-height: clamp(220px, 32vh, 380px);
+  display: grid;
+  align-items: center;
+}
+
+.sf-hover-card__text {
+  position: relative;
+  z-index: 1;
+  max-width: 48ch;
+}
+.sf-hover-card__text h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+}
+.sf-hover-card__text p {
+  margin: 0 0 1rem 0;
+  font-size: clamp(1rem, 2.2vw, 1.125rem);
+  line-height: 1.6;
+}
+.sf-hover-card__cta {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  transition: transform 0.2s ease;
+}
+.sf-hover-card__cta:hover,
+.sf-hover-card__cta:focus-visible {
+  transform: translateY(-1px);
+}
+
+/* Painel de textura que “abre” pela direita */
+/* --- Hover Reveal Card (ajustado) --- */
+.sf-hover-card {
+  --reveal-w: 0px;                 /* largura da textura */
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem);
+  background: var(--color-aqua);         /* herda a cor de fundo da secção */
+  outline: none;
+  min-height: clamp(220px, 32vh, 380px);
+  display: grid;
+  place-items: center;             /* mantém o conjunto centrado */
+}
+
+.sf-hover-card__text {
+  position: relative;
+  z-index: 1;
+  max-width: 48ch;
+  margin-left:calc(var(--reveal-w) * -0.5);
+ transition:margin-left 800ms ease;
+}
+
+
+.sf-hover-card__text h3 { margin: 0 0 0.5rem 0; font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.sf-hover-card__text p  { margin: 0; font-size: clamp(1rem, 2.2vw, 1.125rem); line-height: 1.6; }
+
+/* Textura: nasce do lado ESQUERDO e abre para a direita */
+.sf-hover-card__reveal {
+  position: absolute;
+  top: 0;
+  left:50%;            /* abre da direita */
+  height: 100%;
+  width: var(--reveal-w);
+  background: url("/images/motif-decoupe-sans-fond-bandeau-(web).png") center/cover no-repeat;
+  border-top-right-radius:16px;
+ border-bottom-right-radius:16px;
+  transition: width 800ms ease;
+}
+
+
+/* Hover/focus define a largura da textura */
+.sf-hover-card:hover,
+.sf-hover-card:focus-within {
+  --reveal-w: clamp(220px, 40%, 520px);
+}
+
+@media (max-width: 640px) {
+  .sf-hover-card { min-height: clamp(200px, 36vh, 320px); }
+  .sf-hover-card:hover,
+  .sf-hover-card:focus-within { --reveal-w: clamp(160px, 55vw, 320px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-hover-card__reveal { transition: none; }
+  .sf-hover-card__text    { transition: none; }
+}
+
