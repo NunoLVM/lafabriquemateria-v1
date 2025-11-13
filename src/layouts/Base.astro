@@ -1,8 +1,11 @@
 ---
-import "../styles/global.css"; //  
+import "../styles/global.css"; //
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const { title = "La Fabrique Materia", description = "" } = Astro.props;
+const {
+  title = "La Fabrique Materia",
+  description = "Atelier de design, matériaux et savoir-faire à Saint-Geours-de-Maremne.",
+} = Astro.props;
 const { showNav = true } = Astro.props;
 ---
 
@@ -11,9 +14,13 @@ const { showNav = true } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png" />
+    <link rel="manifest" href="/images/icons/site.webmanifest" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="preload" as="image" href="/logo.webp" />
+    <link rel="preload" as="image" href="/images/logowhitecopy.png" />
   </head>
   <body>
     {showNav && <Header />}

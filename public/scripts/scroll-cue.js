@@ -25,7 +25,7 @@
     const id = nextTargetId();
     if (id) {
       cue.href = `/#${id}`;
-      cue.style.opacity = "1";
+      cue.style.opacity = "1";SS
       cue.style.pointerEvents = "auto";
     } else {
       cue.href = "#";
